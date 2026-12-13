@@ -1,154 +1,187 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#1a0b2e">
-  <title>21 meses · Agosto 2027</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ddd8f7">
+  <meta name="robots" content="noindex">
+  <title>Veintiún meses</title>
+  <meta name="description" content="Un juego de parejas con nuestras fotos. El premio es una carta.">
+  <meta property="og:title" content="Veintiún meses">
+  <meta property="og:description" content="Un juego de parejas con nuestras fotos. El premio es una carta.">
+  <meta property="og:image" content="https://lordmayes-cyber.github.io/messiversario21/img/1.jpeg">
+  <meta property="og:url" content="https://lordmayes-cyber.github.io/messiversario21/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500&display=swap">
   <style>
-    :root{--bg:#1a0b2e;--panel:#2b1450;--pink:#ff4fa3;--cyan:#3ff0ff;--yellow:#ffe14d;--green:#5cff8a;--ink:#f4ecff;--muted:#b9a6d9;
-      --pixel:"Press Start 2P","Courier New",monospace;--serif:Georgia,"Times New Roman",serif;--sans:"Segoe UI",system-ui,Arial,sans-serif}
-    *{box-sizing:border-box}html{scroll-behavior:smooth}
-    body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans);overflow-x:hidden;
-      background-image:linear-gradient(#ffffff06 1px,transparent 1px),linear-gradient(90deg,#ffffff06 1px,transparent 1px);background-size:24px 24px}
-    img{display:block;max-width:100%}button{font:inherit}
-    :focus-visible{outline:3px solid var(--yellow);outline-offset:4px}
-    .px{font-family:var(--pixel);letter-spacing:.02em}
+    *,*::before,*::after{box-sizing:border-box}
+    html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;scroll-behavior:smooth}
+    body{margin:0;background:var(--fondo);color:var(--tinta);font-family:var(--letra);font-size:18px;line-height:1.65;overflow-wrap:break-word}
+    img{display:block;max-width:100%;height:auto}
+    h1,h2,h3,p,figure,ol,ul{margin:0;padding:0}
+    h1,h2,h3{font-weight:400;text-wrap:balance}
+    button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+    a{color:inherit;touch-action:manipulation}
+    ::selection{background:var(--acento);color:var(--fondo)}
+    :focus-visible{outline:2px solid var(--acento);outline-offset:4px}
+    .foto button{display:block;width:100%;cursor:zoom-in}
+    .foto img{width:100%}
+    .carta p{text-wrap:pretty}
+    .carta p + p{margin-top:1.15em}
+    .visor{width:100%;max-width:none;height:100%;height:100dvh;max-height:none;margin:0;border:0;padding:0;background:var(--visor,var(--fondo));color:var(--visor-tinta,var(--tinta));overflow:hidden}
+    .visor::backdrop{background:var(--visor,var(--fondo))}
+    .pista{display:flex;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain}
+    .pista::-webkit-scrollbar{display:none}
+    .pista:focus-visible{outline:0}
+    .pista figure{flex:0 0 100%;height:100%;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:14px;padding:calc(64px + env(safe-area-inset-top)) 16px calc(76px + env(safe-area-inset-bottom));scroll-snap-align:center;scroll-snap-stop:always}
+    .pista img{width:100%;height:100%;object-fit:contain}
+    .pista figcaption{text-align:center;font-size:17px;line-height:1.4;max-width:34em;margin:0 auto}
+    .mando{position:absolute;width:48px;height:48px;display:grid;place-items:center}
+    .mando svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+    .mando:disabled{opacity:.25;cursor:default}
+    .cerrar{top:calc(8px + env(safe-area-inset-top));right:8px}
+    .antes{left:8px;bottom:calc(12px + env(safe-area-inset-bottom))}
+    .luego{right:8px;bottom:calc(12px + env(safe-area-inset-bottom))}
+    .cuenta{position:absolute;left:0;right:0;bottom:calc(24px + env(safe-area-inset-bottom));text-align:center;font-size:15px;line-height:24px;font-variant-numeric:tabular-nums;pointer-events:none}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}}
 
-    .cabinet{min-height:100vh;display:grid;place-items:center;padding:50px 16px}
-    .screen{position:relative;width:min(720px,94vw);padding:clamp(26px,5vw,48px) 20px;border:6px solid #000;border-radius:24px;background:radial-gradient(ellipse,#2d1458,#12061f);text-align:center;
-      box-shadow:0 0 0 10px var(--panel),0 0 0 14px var(--pink),0 0 60px #ff4fa377,inset 0 0 60px #000a;overflow:hidden}
-    .screen::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(#0000 0 2px,#0004 2px 4px);pointer-events:none}
-    .score{display:flex;justify-content:space-between;font:10px var(--pixel);color:var(--cyan)}
-    .screen h1{margin:30px 0 12px;font:clamp(24px,5.4vw,44px)/1.35 var(--pixel);color:var(--yellow);text-shadow:4px 4px 0 var(--pink)}
-    .screen .sub{margin:0 0 26px;font:11px/2 var(--pixel);color:var(--ink)}
-    .heart-px{width:80px;height:70px;margin:0 auto 24px;background:
-      conic-gradient(from 0deg at 50% 50%,transparent 0 0) ;image-rendering:pixelated}
-    .blink{font:12px var(--pixel);color:var(--green);animation:blink 1s steps(1) infinite}
-    @keyframes blink{50%{opacity:0}}
-    .start{margin-top:26px;border:0;padding:16px 22px;background:var(--pink);color:#fff;font:12px var(--pixel);cursor:pointer;box-shadow:0 6px 0 #a0275f;transition:transform .1s,box-shadow .1s}
-    .start:active{transform:translateY(5px);box-shadow:0 1px 0 #a0275f}
-    .pixheart{display:grid;grid-template-columns:repeat(7,10px);gap:0;width:max-content;margin:0 auto 18px}
-    .pixheart i{width:10px;height:10px}.pixheart i.on{background:var(--pink);box-shadow:inset -2px -2px 0 #a0275f}
-
-    section{padding:70px 16px}
-    .wrap{width:min(900px,100%);margin:0 auto}
-    .title{text-align:center;margin:0 auto 26px}
-    .title small{font:10px var(--pixel);color:var(--cyan)}
-    .title h2{margin:14px 0 10px;font:clamp(16px,3.4vw,24px)/1.5 var(--pixel);color:var(--yellow)}
-    .title p{margin:0;color:var(--muted)}
-    .hud{display:flex;justify-content:center;gap:24px;margin:0 0 18px;font:11px var(--pixel);color:var(--cyan)}
-    .board{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(6px,1.6vw,14px);perspective:900px}
-    .card{position:relative;aspect-ratio:3/4;border:0;padding:0;background:none;cursor:pointer;transform-style:preserve-3d;transition:transform .45s}
-    .card.flip,.card.match{transform:rotateY(180deg)}
-    .card .f,.card .b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:8px;border:3px solid #000}
-    .card .f{display:grid;place-items:center;background:repeating-linear-gradient(45deg,var(--panel) 0 8px,#3a1b6a 8px 16px);box-shadow:inset 0 0 0 3px var(--pink);font:clamp(14px,3vw,22px) var(--pixel);color:var(--pink)}
-    .card .b{transform:rotateY(180deg);overflow:hidden;background:#000}
-    .card .b img{width:100%;height:100%;object-fit:cover}
-    .card.match .b{box-shadow:0 0 0 3px var(--green),0 0 18px var(--green)}
-    .level{display:none;margin:24px auto 0;padding:18px;text-align:center;border:3px solid var(--green);font:13px/2 var(--pixel);color:var(--green);background:#0b1f12aa}
-    body.won .level{display:block;animation:pop .5s}
-    @keyframes pop{from{transform:scale(.6);opacity:0}}
-    .row{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:18px}
-    .small-btn{border:2px solid var(--cyan);background:transparent;color:var(--cyan);padding:10px 14px;font:10px var(--pixel);cursor:pointer}
-
-    .album{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-    .album img{width:100%;aspect-ratio:1;object-fit:cover;border:3px solid #000;box-shadow:4px 4px 0 var(--pink);image-rendering:auto}
-
-    .letter{position:relative;width:min(720px,100%);margin:0 auto;padding:clamp(26px,5vw,48px);background:#fdf8ff;color:#2a1640;border:4px solid #000;box-shadow:8px 8px 0 var(--cyan)}
-    .letter .tag{margin:0 0 10px;text-align:center;font:10px var(--pixel);color:var(--pink)}
-    .letter h3{margin:0 0 22px;text-align:center;font:clamp(15px,3vw,20px)/1.6 var(--pixel);color:#5a1d8f}
-    .letter p{margin:0 0 16px;font:18px/1.85 var(--serif)}
-    .sign{text-align:right;color:var(--pink);font:italic 22px var(--serif)!important}
-    .lock{position:absolute;inset:0;display:grid;place-content:center;gap:14px;text-align:center;background:#1a0b2ef0;color:var(--yellow);font:12px/2 var(--pixel);transition:opacity .6s}
-    body.won .lock,body.skip .lock{opacity:0;pointer-events:none}
-    footer{padding:30px 16px 44px;text-align:center;color:var(--muted);font:9px/2 var(--pixel)}
-    .confetti{position:fixed;inset:0;pointer-events:none;z-index:40}
-    .confetti i{position:absolute;top:-10px;width:10px;height:10px;animation:drop 2.4s linear forwards}
-    @keyframes drop{to{transform:translateY(105vh) rotate(540deg)}}
-    @media(max-width:560px){.album{grid-template-columns:repeat(2,1fr)}.hud{gap:12px;font-size:9px}}
-    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}html{scroll-behavior:auto}}
+    /* Un juego de memoria limpio: ocho parejas y una carta de premio. */
+    :root{--fondo:#ddd8f7;--tinta:#231a52;--acento:#4a37a8;--letra:"M PLUS Rounded 1c",system-ui,sans-serif}
+    ::selection{color:#fff}
+    .juego{min-height:100svh;display:grid;align-content:center;gap:20px;max-width:min(500px,64svh);margin:0 auto;padding:calc(24px + env(safe-area-inset-top)) 16px 24px}
+    h1{font-weight:500;font-size:clamp(38px,11.4vw,56px);line-height:1.08;letter-spacing:-.02em}
+    .juego p{margin-top:6px;line-height:1.45}
+    .mesa{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;perspective:900px}
+    .ficha{position:relative;aspect-ratio:1;transform-style:preserve-3d;transition:transform .45s cubic-bezier(.3,.7,.2,1)}
+    .ficha.vuelta{transform:rotateY(180deg)}
+    .ficha::before,.ficha img{content:"";position:absolute;inset:0;width:100%;height:100%;border-radius:16px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+    .ficha::before{background:var(--acento)}
+    .ficha img{transform:rotateY(180deg);object-fit:cover}
+    .ficha.par{animation:bien .5s .35s cubic-bezier(.3,.7,.2,1)}
+    @keyframes bien{40%{scale:1.07}}
+    .saltar{min-height:48px;justify-self:start;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+    html:not(.js) .juego .mesa,html:not(.js) .saltar{display:none}
+    .premio{background:#fff}
+    .js .premio[hidden]{display:none}
+    .fotos{display:grid;grid-template-columns:1fr 1fr;gap:9px;max-width:1100px;margin:0 auto;padding:16px 16px 0}
+    .fotos img{aspect-ratio:1;object-fit:cover;border-radius:16px}
+    .fotos figcaption{display:none}
+    .carta{max-width:600px;margin:0 auto;padding:clamp(70px,16vw,110px) 26px;font-size:18px;line-height:1.75;scroll-margin-top:0}
+    .carta h2{font-weight:500;font-size:clamp(32px,9vw,46px);line-height:1.12;letter-spacing:-.02em;margin-bottom:28px;color:var(--acento)}
+    .carta .firma{margin-top:1.8em;font-weight:500}
+    .premio{padding-bottom:calc(60px + env(safe-area-inset-bottom))}
+    @media(min-width:800px){.fotos{grid-template-columns:repeat(4,1fr);gap:14px}}
+    @media(max-height:520px){.juego{max-width:400px}}
   </style>
 </head>
 <body>
-  <header class="cabinet">
-    <div class="screen">
-      <div class="score"><span>1UP · MI REINA</span><span>HI-SCORE ∞</span></div>
-      <h1>NIVEL 21</h1>
-      <div class="pixheart" id="pxh" aria-hidden="true"></div>
-      <p class="sub">AGOSTO 2027 · 21 MESES<br>JUGADORA 1 · VIDAS: ∞</p>
-      <p class="blink">INSERT COIN ♥</p>
-      <button class="start" type="button" id="start">PRESS START</button>
-    </div>
-  </header>
-
   <main>
-    <section id="juego">
-      <div class="wrap">
-        <div class="title"><small>MISIÓN</small><h2>ENCUENTRE LOS PARES</h2><p>Voltee dos cartas a la vez. Si son la misma foto, se quedan. Complete el nivel para desbloquear la carta.</p></div>
-        <div class="hud"><span>MOVIMIENTOS: <b id="mov">0</b></span><span>PARES: <b id="par">0</b>/8</span></div>
-        <div class="board" id="board"></div>
-        <div class="level" id="level" aria-live="polite">★ NIVEL COMPLETADO ★<br>PREMIO DESBLOQUEADO: UNA CARTA</div>
-        <div class="row"><button class="small-btn" type="button" id="reset">REINICIAR</button></div>
+    <section class="juego">
+      <div>
+        <h1>Veintiún meses</h1>
+        <p id="aviso" aria-live="polite">Encuentre las ocho parejas. El premio es una carta.</p>
       </div>
+      <div class="mesa" id="mesa"></div>
+      <button class="saltar" type="button" id="saltar">Leer la carta sin jugar</button>
     </section>
-
-    <section>
-      <div class="wrap">
-        <div class="title"><small>GALERÍA</small><h2>MIS 8 RECUERDOS FAVORITOS</h2></div>
-        <div class="album">
-          <img src="img/1.jpeg" alt="Recuerdo 1 de nosotros" loading="lazy"><img src="img/2.jpeg" alt="Recuerdo 2 de nosotros" loading="lazy">
-          <img src="img/3.jpeg" alt="Recuerdo 3 de nosotros" loading="lazy"><img src="img/4.jpeg" alt="Recuerdo 4 de nosotros" loading="lazy">
-          <img src="img/5.jpeg" alt="Recuerdo 5 de nosotros" loading="lazy"><img src="img/6.jpeg" alt="Recuerdo 6 de nosotros" loading="lazy">
-          <img src="img/7.jpeg" alt="Recuerdo 7 de nosotros" loading="lazy"><img src="img/8.jpeg" alt="Recuerdo 8 de nosotros" loading="lazy">
-        </div>
+    <section class="premio" id="premio">
+      <div class="carta" id="carta" tabindex="-1">
+      <h2>Para mi jugadora favorita</h2>
+      <p>Veintiún meses juntos. Si la vida fuera un videojuego, conocerla habría sido el mejor nivel que he desbloqueado, y estar con usted es como jugar con vidas infinitas.</p>
+      <p>Hemos superado niveles fáciles y otros bastante difíciles, pero siempre en modo cooperativo: usted cuidándome a mí, yo cuidándola a usted. Gracias por no soltar el control cuando el juego se pone complicado.</p>
+      <p>Usted es mi jugadora 1, mi récord imposible de superar y mi premio favorito. Y lo mejor es que esta partida todavía no termina; apenas vamos por la mitad del mapa.</p>
+      <p>Feliz mesiversario, mi reina. La amo con todo mi corazón (y con todas mis vidas).</p>
+      <p class="firma">Su jugador 2</p>
       </div>
-    </section>
-
-    <section id="premio">
-      <article class="letter">
-        <p class="tag">PREMIO DEL NIVEL 21</p>
-        <h3>PARA MI JUGADORA FAVORITA</h3>
-        <p>Veintiún meses juntos. Si la vida fuera un videojuego, conocerla habría sido el mejor nivel que he desbloqueado, y estar con usted es como jugar con vidas infinitas.</p>
-        <p>Hemos superado niveles fáciles y otros bastante difíciles, pero siempre en modo cooperativo: usted cuidándome a mí, yo cuidándola a usted. Gracias por no soltar el control cuando el juego se pone complicado.</p>
-        <p>Usted es mi jugadora 1, mi récord imposible de superar y mi premio favorito. Y lo mejor es que esta partida todavía no termina; apenas vamos por la mitad del mapa.</p>
-        <p>Feliz mesiversario, mi reina. La amo con todo mi corazón (y con todas mis vidas).</p>
-        <p class="sign">Su jugador 2 ♥</p>
-        <div class="lock" id="lock">🔒 CARTA BLOQUEADA<br>COMPLETE EL NIVEL
-          <button class="small-btn" type="button" id="skip" style="justify-self:center">USAR CÓDIGO SECRETO</button></div>
-      </article>
+      <div class="fotos" role="group" aria-label="Las ocho fotos">
+      <figure class="foto"><button type="button" aria-label="Ver en grande: Los dos sonriendo en la feria"><img src="img/1.jpeg" width="780" height="1040" alt="Los dos sonriendo en la feria" style="object-position:50% 58%" loading="lazy" decoding="async"></button><figcaption></figcaption></figure>
+      <figure class="foto"><button type="button" aria-label="Ver en grande: Los dos sonriendo frente a la puerta"><img src="img/2.jpeg" width="960" height="1280" alt="Los dos sonriendo frente a la puerta" style="object-position:50% 34%" loading="lazy" decoding="async"></button><figcaption></figcaption></figure>
+      <figure class="foto"><button type="button" aria-label="Ver en grande: Ella colgada de la espalda de él en el agua"><img src="img/3.jpeg" width="780" height="1040" alt="Ella colgada de la espalda de él en el agua" style="object-position:50% 100%" loading="lazy" decoding="async"></button><figcaption></figcaption></figure>
+      <figure class="foto"><button type="button" aria-label="Ver en grande: Los dos en la mesa con sushi"><img src="img/4.jpeg" width="780" height="1040" alt="Los dos en la mesa con sushi" style="object-position:50% 18%" loading="lazy" decoding="async"></button><figcaption></figcaption></figure>
+      <figure class="foto"><button type="button" aria-label="Ver en grande: Los dos en un juego mecánico, él haciendo caras"><img src="img/5.jpeg" width="780" height="1040" alt="Los dos en un juego mecánico, él haciendo caras" style="object-position:50% 10%" loading="lazy" decoding="async"></button><figcaption></figcaption></figure>
+      <figure class="foto"><button type="button" aria-label="Ver en grande: Ella con la mano en la mejilla de él"><img src="img/6.jpeg" width="960" height="1280" alt="Ella con la mano en la mejilla de él" style="object-position:50% 58%" loading="lazy" decoding="async"></button><figcaption></figcaption></figure>
+      <figure class="foto"><button type="button" aria-label="Ver en grande: Los dos abrazados frente al mural de Tokio"><img src="img/7.jpeg" width="960" height="1280" alt="Los dos abrazados frente al mural de Tokio" style="object-position:50% 26%" loading="lazy" decoding="async"></button><figcaption></figcaption></figure>
+      <figure class="foto"><button type="button" aria-label="Ver en grande: Los dos cachete con cachete de noche"><img src="img/8.jpeg" width="1280" height="960" alt="Los dos cachete con cachete de noche" style="object-position:30% 50%" loading="lazy" decoding="async"></button><figcaption></figcaption></figure>
+      </div>
     </section>
   </main>
-  <footer>HECHO ESPECIALMENTE PARA USTED · AGOSTO 2027 · GAME OVER NUNCA</footer>
-  <div class="confetti" id="confetti" aria-hidden="true"></div>
+
+  <dialog class="visor" id="visor" aria-label="Nuestras fotos en grande">
+    <div class="pista" id="pista" tabindex="0" aria-label="Deslice para ver más fotos"></div>
+    <button class="mando cerrar" type="button" id="cerrar" aria-label="Cerrar" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <button class="mando antes" type="button" id="antes" aria-label="Foto anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <p class="cuenta" id="cuenta" aria-live="polite"></p>
+    <button class="mando luego" type="button" id="luego" aria-label="Foto siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  </dialog>
 
   <script>
-    // Corazón pixelado
-    const mapa=['0110110','1111111','1111111','1111111','0111110','0011100','0001000'];
-    const pxh=document.getElementById('pxh');mapa.join('').split('').forEach(c=>{const i=document.createElement('i');if(c==='1')i.className='on';pxh.appendChild(i)});
-    const calma=matchMedia('(prefers-reduced-motion: reduce)').matches;
-    document.getElementById('start').onclick=()=>document.getElementById('juego').scrollIntoView({behavior:calma?'auto':'smooth'});
+    const $ = id => document.getElementById(id);
+    const quieto = matchMedia('(prefers-reduced-motion: reduce)');
+    document.documentElement.classList.add('js');
 
-    // Juego de memoria
-    const board=document.getElementById('board'),mov=document.getElementById('mov'),par=document.getElementById('par');
-    let abiertas=[],bloqueo=false,movs=0,pares=0;
-    function mezclar(){const a=[1,2,3,4,5,6,7,8,1,2,3,4,5,6,7,8];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-    function iniciar(){board.innerHTML='';abiertas=[];movs=0;pares=0;mov.textContent=0;par.textContent=0;document.body.classList.remove('won');
-      mezclar().forEach((n,k)=>{const c=document.createElement('button');c.type='button';c.className='card';c.dataset.n=n;c.setAttribute('aria-label','Carta '+(k+1));
-        c.innerHTML=`<span class="f">♥</span><span class="b"><img src="img/${n}.jpeg" alt="Recuerdo ${n}"></span>`;c.onclick=()=>voltear(c);board.appendChild(c)})}
-    function voltear(c){if(bloqueo||c.classList.contains('flip')||c.classList.contains('match'))return;c.classList.add('flip');abiertas.push(c);
-      if(abiertas.length<2)return;movs++;mov.textContent=movs;const[a,b]=abiertas;
-      if(a.dataset.n===b.dataset.n){a.classList.add('match');b.classList.add('match');abiertas=[];pares++;par.textContent=pares;if(pares===8)ganar()}
-      else{bloqueo=true;setTimeout(()=>{a.classList.remove('flip');b.classList.remove('flip');abiertas=[];bloqueo=false},850)}}
-    function ganar(){document.body.classList.add('won');if(!calma){const z=document.getElementById('confetti'),cols=['#ff4fa3','#3ff0ff','#ffe14d','#5cff8a'];
-        for(let i=0;i<70;i++){const q=document.createElement('i');q.style.left=Math.random()*100+'vw';q.style.background=cols[i%4];q.style.animationDelay=Math.random()*.8+'s';z.appendChild(q);setTimeout(()=>q.remove(),3400)}}
-      setTimeout(()=>document.getElementById('premio').scrollIntoView({behavior:calma?'auto':'smooth'}),1600)}
-    document.getElementById('reset').onclick=iniciar;
-    document.getElementById('skip').onclick=()=>document.body.classList.add('skip');
-    iniciar();
+    /* Visor: toque una foto para verla en grande */
+    const visor = $('visor'), pista = $('pista'), fotos = [...document.querySelectorAll('.foto')];
+    let actual = 0, espera;
+    fotos.forEach((f, i) => {
+      const de = f.querySelector('img'), s = document.createElement('figure'), pie = document.createElement('figcaption'), img = new Image(de.width, de.height);
+      img.alt = de.alt; img.loading = 'lazy'; img.src = de.getAttribute('src');
+      pie.textContent = f.querySelector('figcaption')?.textContent ?? '';
+      s.append(img, pie); pista.append(s);
+      f.querySelector('button')?.addEventListener('click', () => verFoto(i));
+    });
+    function pintar(i) {
+      actual = i; $('cuenta').textContent = `${i + 1} de ${fotos.length}`;
+      $('antes').disabled = i === 0; $('luego').disabled = i === fotos.length - 1;
+    }
+    function ir(i, suave) {
+      i = Math.max(0, Math.min(fotos.length - 1, i));
+      pista.scrollTo({ left: i * pista.clientWidth, behavior: suave && !quieto.matches ? 'smooth' : 'instant' });
+      pintar(i);
+    }
+    function verFoto(i) { visor.showModal(); ir(i, false); }
+    pista.addEventListener('scroll', () => {
+      clearTimeout(espera);
+      espera = setTimeout(() => { if (visor.open) pintar(Math.round(pista.scrollLeft / pista.clientWidth)); }, 90);
+    }, { passive: true });
+    $('antes').onclick = () => ir(actual - 1, true);
+    $('luego').onclick = () => ir(actual + 1, true);
+    $('cerrar').onclick = () => visor.close();
+    visor.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); ir(actual + 1, true); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); ir(actual - 1, true); }
+    });
+    addEventListener('resize', () => { if (visor.open) ir(actual, false); });
+    document.querySelectorAll('[data-ver]').forEach(b => b.addEventListener('click', () => verFoto(b.dataset.ver - 1)));
+
+    /* Memoria: dieciseis fichas, ocho parejas */
+    const mesa = $('mesa'), premio = $('premio'), N = [1,2,3,4,5,6,7,8];
+    premio.hidden = true;
+    const orden = [...N, ...N];
+    for (let i = orden.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [orden[i], orden[j]] = [orden[j], orden[i]]; }
+    let abierta = null, quieta = false, pares = 0;
+    orden.forEach((n, i) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'ficha'; b.dataset.n = n; b.ariaLabel = `Ficha ${i + 1}, tapada`;
+      b.innerHTML = `<img src="img/caras/${n}.jpeg" width="240" height="240" alt="">`;
+      b.onclick = () => voltear(b, i); mesa.append(b);
+    });
+    function voltear(b, i) {
+      if (quieta || b.classList.contains('vuelta')) return;
+      b.classList.add('vuelta'); b.ariaLabel = `Ficha ${i + 1}, foto ${b.dataset.n}`;
+      if (!abierta) { abierta = b; return; }
+      const a = abierta; abierta = null;
+      if (a.dataset.n === b.dataset.n) {
+        a.classList.add('par'); b.classList.add('par'); pares++;
+        $('aviso').textContent = pares === 8 ? 'Las ocho. Su premio está aquí abajo.' : `${pares} de 8 parejas.`;
+        if (pares === 8) setTimeout(premiar, 1300);
+      } else {
+        quieta = true;
+        setTimeout(() => { [a, b].forEach(x => { x.classList.remove('vuelta'); x.ariaLabel = 'Ficha tapada'; }); quieta = false; }, 850);
+      }
+    }
+    function premiar() { premio.hidden = false; $('saltar').textContent = 'Ir a la carta'; $('carta').scrollIntoView(); $('carta').focus({ preventScroll: true }); }
+    $('saltar').onclick = premiar;
   </script>
 </body>
 </html>
