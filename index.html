@@ -3,17 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#ddd8f7">
+  <meta name="theme-color" content="#cdbdf4">
   <meta name="robots" content="noindex">
   <title>Veintiún meses</title>
-  <meta name="description" content="Un juego de parejas con nuestras fotos. El premio es una carta.">
+  <meta name="description" content="Una máquina de garra arreglada para que usted siempre gane.">
   <meta property="og:title" content="Veintiún meses">
-  <meta property="og:description" content="Un juego de parejas con nuestras fotos. El premio es una carta.">
-  <meta property="og:image" content="https://lordmayes-cyber.github.io/messiversario21/img/1.jpeg">
+  <meta property="og:description" content="Una máquina de garra arreglada para que usted siempre gane.">
+  <meta property="og:image" content="https://lordmayes-cyber.github.io/messiversario21/img/2.jpeg">
   <meta property="og:url" content="https://lordmayes-cyber.github.io/messiversario21/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700&display=swap">
+  <script>document.documentElement.classList.add('js');addEventListener('error',e=>{if(e.error)document.documentElement.classList.add('falla')})</script>
   <style>
     *,*::before,*::after{box-sizing:border-box}
     html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;scroll-behavior:smooth}
@@ -45,65 +46,143 @@
     .luego{right:8px;bottom:calc(12px + env(safe-area-inset-bottom))}
     .cuenta{position:absolute;left:0;right:0;bottom:calc(24px + env(safe-area-inset-bottom));text-align:center;font-size:15px;line-height:24px;font-variant-numeric:tabular-nums;pointer-events:none}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}}
+    :root{--sale:cubic-bezier(.23,1,.32,1);--va:cubic-bezier(.77,0,.175,1);--cae:cubic-bezier(.32,.72,0,1)}
+    .escena{position:relative;height:100svh;min-height:520px;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+    .escena img{pointer-events:none}
+    .js .sorpresa,html:not(.js) .escena,html:not(.js) .otra{display:none}
+    .js.abierta .sorpresa{display:block}
+    .js.abierta .escena{display:none}
+    .marco{position:relative;display:block;overflow:hidden}
+    .foto .marco img{width:auto}
+    .carta h2:focus{outline:0}
+    .js .carta > *{animation:llega 1.1s var(--sale) both;animation-delay:calc(var(--pausa,.2s) + var(--k)*var(--turno,.35s))}
+    @keyframes llega{from{opacity:0;transform:translateY(18px)}}
+    .ayuda{position:absolute;left:50%;bottom:calc(6px + env(safe-area-inset-bottom));z-index:20;translate:-50% 0;min-height:44px;padding:0 16px;white-space:nowrap;font-size:16px;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px;opacity:0;visibility:hidden;transition:opacity .6s}
+    .falla .ayuda,.ayuda.si{opacity:1;visibility:visible}
+    .otra{display:block;min-height:48px;margin:0 auto;padding:0 18px;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+    .oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 
-    /* Un juego de memoria limpio: ocho parejas y una carta de premio. */
-    :root{--fondo:#ddd8f7;--tinta:#231a52;--acento:#4a37a8;--letra:"M PLUS Rounded 1c",system-ui,sans-serif}
+    /* Una maquina de garra: cada capsula trae una foto y la dorada, que sale de ultima, trae la carta. */
+    :root{--fondo:#cdbdf4;--tinta:#33205e;--acento:#d93a68;--visor:#f6f1ff;--letra:"M PLUS Rounded 1c",system-ui,sans-serif}
     ::selection{color:#fff}
-    .juego{min-height:100svh;display:grid;align-content:center;gap:20px;max-width:min(500px,64svh);margin:0 auto;padding:calc(24px + env(safe-area-inset-top)) 16px 24px}
-    h1{font-weight:500;font-size:clamp(38px,11.4vw,56px);line-height:1.08;letter-spacing:-.02em}
-    .juego p{margin-top:6px;line-height:1.45}
-    .mesa{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;perspective:900px}
-    .ficha{position:relative;aspect-ratio:1;transform-style:preserve-3d;transition:transform .45s cubic-bezier(.3,.7,.2,1)}
-    .ficha.vuelta{transform:rotateY(180deg)}
-    .ficha::before,.ficha img{content:"";position:absolute;inset:0;width:100%;height:100%;border-radius:16px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
-    .ficha::before{background:var(--acento)}
-    .ficha img{transform:rotateY(180deg);object-fit:cover}
-    .ficha.par{animation:bien .5s .35s cubic-bezier(.3,.7,.2,1)}
-    @keyframes bien{40%{scale:1.07}}
-    .saltar{min-height:48px;justify-self:start;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
-    html:not(.js) .juego .mesa,html:not(.js) .saltar{display:none}
-    .premio{background:#fff}
-    .js .premio[hidden]{display:none}
-    .fotos{display:grid;grid-template-columns:1fr 1fr;gap:9px;max-width:1100px;margin:0 auto;padding:16px 16px 0}
-    .fotos img{aspect-ratio:1;object-fit:cover;border-radius:16px}
-    .fotos figcaption{display:none}
-    .carta{max-width:600px;margin:0 auto;padding:clamp(70px,16vw,110px) 26px;font-size:18px;line-height:1.75;scroll-margin-top:0}
-    .carta h2{font-weight:500;font-size:clamp(32px,9vw,46px);line-height:1.12;letter-spacing:-.02em;margin-bottom:28px;color:var(--acento)}
-    .carta .firma{margin-top:1.8em;font-weight:500}
-    .premio{padding-bottom:calc(60px + env(safe-area-inset-bottom))}
-    @media(min-width:800px){.fotos{grid-template-columns:repeat(4,1fr);gap:14px}}
-    @media(max-height:520px){.juego{max-width:400px}}
+    .escena{display:grid;place-items:center;align-content:center;gap:14px;padding:calc(14px + env(safe-area-inset-top)) 16px calc(14px + env(safe-area-inset-bottom));background:radial-gradient(70% 46% at 50% 44%,#e6dcff,#cdbdf4 75%);text-align:center}
+    .maquina{--m:min(90vw,52svh,470px);position:relative;width:var(--m)}
+    .letrero{position:relative;margin:0 4%;padding:calc(var(--m)*.036) 10px calc(var(--m)*.045);border-radius:calc(var(--m)*.06) calc(var(--m)*.06) 0 0;background:linear-gradient(#ff86a6,#f0648b);color:#fff}
+    h1{font-weight:700;font-size:calc(var(--m)*.098);line-height:1.1;letter-spacing:-.02em;text-shadow:0 2px 0 #c73e67}
+    .focos{display:flex;justify-content:space-between;margin:calc(var(--m)*.018) 5% 0}
+    .focos i{width:calc(var(--m)*.02);aspect-ratio:1;border-radius:50%;background:#fff3c4;animation:foco 1.2s steps(1) infinite}
+    .focos i:nth-child(even){animation-delay:-.6s}
+    @keyframes foco{50%{background:#d9547b}}
+    .cabina{position:relative;padding:calc(var(--m)*.042);border-radius:calc(var(--m)*.05);background:linear-gradient(90deg,#e85a83,#ff8fac 12%,#ff86a6 88%,#df4f79);box-shadow:0 26px 40px -14px rgb(70 40 130/.45)}
+    .vitrina{position:relative;height:min(88vw,50svh,450px);border-radius:calc(var(--m)*.028);overflow:hidden;background:linear-gradient(#d4f3ee,#f3fffb 60%,#c9ebe4);box-shadow:inset 0 0 0 3px #c73e67,inset 0 14px 26px rgb(50 110 110/.25)}
+    .vitrina::after{content:"";position:absolute;inset:0;z-index:7;background:linear-gradient(112deg,rgb(255 255 255/.5) 6%,#0000 6.4% 11%,rgb(255 255 255/.32) 11.4% 19%,#0000 19.4%);pointer-events:none}
+    .riel{position:absolute;inset:0 0 auto;height:12px;background:linear-gradient(#8d7bb8,#5d4b8c)}
+    .carro{position:absolute;left:0;top:0;z-index:4;width:0;height:100%;will-change:transform}
+    .carro::before{content:"";position:absolute;left:-19px;top:6px;width:38px;height:15px;border-radius:5px;background:#4c3a7a}
+    .cable{position:absolute;left:-2px;top:16px;width:4px;height:100%;background:#4c3a7a;transform-origin:0 0;transform:scaleY(.08)}
+    .garra{--t:calc(var(--m)*.2);position:absolute;left:calc(var(--t)/-2);top:0;width:var(--t);height:calc(var(--t)*.86);will-change:transform}
+    .garra svg{display:block;width:100%;height:100%;overflow:visible}
+    .dedo{transition:transform .2s var(--sale)}
+    .dedo.i{transform-origin:40px 20px;transform:rotate(16deg)}.dedo.d{transform-origin:60px 20px;transform:rotate(-16deg)}
+    .cierra .dedo{transform:none}
+    .premio{--k:calc(var(--m)*.158);position:absolute;left:var(--x);bottom:calc(var(--f)*var(--k)*.84 - 2px);z-index:calc(3 - var(--f));width:var(--k);height:var(--k);margin-left:calc(var(--k)/-2);transition:transform .5s var(--sale)}
+    .premio.dorado{z-index:2}
+    .cap{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 3px 3px rgb(50 40 110/.25))}
+    .premio:nth-child(odd) .cap{rotate:-14deg}.premio:nth-child(3n) .cap{rotate:22deg}.premio.dorado .cap{rotate:0deg}
+    .tolva{position:absolute;left:0;bottom:0;z-index:5;width:23%;height:24%;border-radius:0 10px 0 0;background:linear-gradient(#f0648b,#c73e67);box-shadow:inset 0 8px 0 #8f2146}
+    .abre-premio{position:absolute;inset:0;z-index:9;display:grid;place-items:center;background:rgb(243 238 255/.94);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+    .abre-premio.si{opacity:1;visibility:visible}
+    .gana{grid-area:1/1;display:none;width:74%}
+    .gana.si{display:block;animation:salta .6s cubic-bezier(.2,1.35,.4,1) .28s both}
+    @keyframes salta{from{opacity:0;transform:scale(.5) rotate(-5deg)}}
+    .gana .marco{width:min(100%,calc(var(--m)*.6));margin:0 auto;aspect-ratio:1;border-radius:50%;box-shadow:0 0 0 6px #fff,0 0 0 12px var(--c),0 16px 28px rgb(60 40 120/.28)}
+    .gana figcaption{margin-top:26px;font-size:19px;font-weight:500;line-height:1.25;text-wrap:balance}
+    .entra-cap{grid-area:1/1;width:calc(var(--m)*.3);height:calc(var(--m)*.3)}
+    .entra-cap .arriba,.entra-cap .abajo{transition:transform .55s var(--sale),opacity .4s .1s}
+    .entra-cap.rota .arriba{transform:translate(-30px,-110px) rotate(-40deg);opacity:0}
+    .entra-cap.rota .abajo{transform:translate(20px,110px) rotate(24deg);opacity:0}
+    .tablero{display:grid;grid-template-columns:1fr auto;align-items:center;gap:14px;margin:calc(var(--m)*.042) calc(var(--m)*.02) 0;min-height:96px}
+    #aviso{font-size:19px;font-weight:500;line-height:1.3;color:#fff;text-align:left;text-wrap:balance;text-shadow:0 1px 0 #b53259}
+    .boton{width:92px;height:92px;border-radius:50%;background:radial-gradient(circle at 38% 30%,#fff2b8,#ffce45 52%,#f0ab20);color:#6b3b00;font-weight:700;font-size:21px;box-shadow:0 7px 0 #bb7a0b,0 12px 16px rgb(110 30 60/.4);transition:transform .1s,box-shadow .1s}
+    .boton:active,.boton.abajo{transform:translateY(6px);box-shadow:0 1px 0 #bb7a0b,0 3px 5px rgb(110 30 60/.4)}
+    .rayos{position:absolute;left:50%;top:50%;z-index:30;width:12px;aspect-ratio:1;margin:-6px;border-radius:50%;background:#fff8ec;transform:scale(0);pointer-events:none}
+    .premiada .rayos{transform:scale(260);transition:transform 1.15s var(--va)}
+    .corazon-oro{position:absolute;left:50%;top:44%;z-index:31;width:150px;height:150px;margin:-75px;opacity:0;pointer-events:none}
+    .corazon-oro .cap{filter:drop-shadow(0 16px 22px rgb(120 70 0/.35))}
+    .premiada .corazon-oro{animation:oro 2s var(--sale) both}
+    @keyframes oro{0%{opacity:0;transform:scale(.4)}25%{opacity:1;transform:scale(1.1)}45%{transform:scale(1) rotate(-5deg)}55%{transform:scale(1.04) rotate(5deg)}65%{transform:scale(1) rotate(-4deg)}75%{opacity:1;transform:scale(1.08)}100%{opacity:0;transform:scale(2.4)}}
+    .sorpresa{position:relative;background:#fff8ec;min-height:100svh;padding-bottom:calc(50px + env(safe-area-inset-bottom));overflow:hidden}
+    #papelitos{position:fixed;inset:0;z-index:3;width:100%;height:100%;pointer-events:none}
+    .carta{max-width:600px;margin:0 auto;padding:calc(54px + env(safe-area-inset-top)) 26px 20px;font-size:19px;line-height:1.7;--pausa:.2s;--turno:.35s}
+    .carta > *{animation-name:brinca!important;animation-duration:.9s!important;animation-timing-function:cubic-bezier(.2,1.3,.4,1)!important}
+    @keyframes brinca{from{opacity:0;transform:translateY(34px) scale(.96)}}
+    .carta > .cap{width:84px;height:84px;margin-bottom:18px}
+    .carta h2{font-weight:700;font-size:clamp(36px,10.4vw,54px);line-height:1.08;letter-spacing:-.03em;margin-bottom:26px;color:var(--acento)}
+    .carta .firma{margin-top:1.6em;font-weight:500;color:#c22c5a}
+    .album{max-width:980px;margin:56px auto 46px;padding:0 24px;display:grid;grid-template-columns:1fr 1fr;gap:34px 24px;text-align:center}
+    .album .marco{border-radius:50%;box-shadow:0 0 0 5px #fff,0 0 0 11px var(--c)}
+    .album figcaption{margin-top:20px;font-size:17px;line-height:1.3;text-wrap:balance}
+    .album .foto:last-child{grid-column:1/-1;width:calc(50% - 12px);margin:0 auto}
+    @media(min-width:760px){.album{grid-template-columns:repeat(4,1fr);gap:44px 36px}.album .foto:last-child{grid-column:auto;width:auto;margin:0}}
+    @media(max-height:520px){.escena{min-height:360px}.maquina{--m:min(50vw,74svh)}.letrero{display:none}.vitrina{height:62svh}.tablero{min-height:70px}.boton{width:66px;height:66px;font-size:17px}#aviso{font-size:16px}.gana .marco{width:calc(var(--m)*.44)}.gana figcaption{margin-top:18px;font-size:15px}}
   </style>
 </head>
 <body>
   <main>
-    <section class="juego">
-      <div>
-        <h1>Veintiún meses</h1>
-        <p id="aviso" aria-live="polite">Encuentre las ocho parejas. El premio es una carta.</p>
+    <section class="escena" id="escena">
+      <div class="maquina" id="maquina">
+        <div class="letrero"><h1>Veintiún meses</h1><div class="focos" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+        <div class="cabina">
+          <div class="vitrina" id="vitrina">
+            <span class="riel"></span>
+            <span class="premio" data-x="33.5" data-f="0" style="--x:33.5%;--f:0"><svg class="cap " viewBox="0 0 100 100" aria-hidden="true"><path class="abajo" d="M4 50a46 46 0 0 0 92 0Z" fill="#ffb93e"/><path class="abajo" d="M14 62a40 40 0 0 0 30 29" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="5" stroke-linecap="round"/><g class="arriba"><path d="M4 50a46 46 0 0 1 92 0Z" fill="#fff" fill-opacity=".82"/><path d="M19 37a34 34 0 0 1 20-19" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><rect x="2" y="46" width="96" height="8" rx="4" fill="#ffb93e"/></g></svg></span>
+            <span class="premio" data-x="50.5" data-f="0" style="--x:50.5%;--f:0"><svg class="cap " viewBox="0 0 100 100" aria-hidden="true"><path class="abajo" d="M4 50a46 46 0 0 0 92 0Z" fill="#35b8a6"/><path class="abajo" d="M14 62a40 40 0 0 0 30 29" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="5" stroke-linecap="round"/><g class="arriba"><path d="M4 50a46 46 0 0 1 92 0Z" fill="#fff" fill-opacity=".82"/><path d="M19 37a34 34 0 0 1 20-19" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><rect x="2" y="46" width="96" height="8" rx="4" fill="#35b8a6"/></g></svg></span>
+            <span class="premio" data-x="84.5" data-f="0" style="--x:84.5%;--f:0"><svg class="cap " viewBox="0 0 100 100" aria-hidden="true"><path class="abajo" d="M4 50a46 46 0 0 0 92 0Z" fill="#f0604d"/><path class="abajo" d="M14 62a40 40 0 0 0 30 29" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="5" stroke-linecap="round"/><g class="arriba"><path d="M4 50a46 46 0 0 1 92 0Z" fill="#fff" fill-opacity=".82"/><path d="M19 37a34 34 0 0 1 20-19" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><rect x="2" y="46" width="96" height="8" rx="4" fill="#f0604d"/></g></svg></span>
+            <span class="premio" data-x="42" data-f="1" style="--x:42%;--f:1"><svg class="cap " viewBox="0 0 100 100" aria-hidden="true"><path class="abajo" d="M4 50a46 46 0 0 0 92 0Z" fill="#7457d8"/><path class="abajo" d="M14 62a40 40 0 0 0 30 29" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="5" stroke-linecap="round"/><g class="arriba"><path d="M4 50a46 46 0 0 1 92 0Z" fill="#fff" fill-opacity=".82"/><path d="M19 37a34 34 0 0 1 20-19" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><rect x="2" y="46" width="96" height="8" rx="4" fill="#7457d8"/></g></svg></span>
+            <span class="premio" data-x="59" data-f="1" style="--x:59%;--f:1"><svg class="cap " viewBox="0 0 100 100" aria-hidden="true"><path class="abajo" d="M4 50a46 46 0 0 0 92 0Z" fill="#3f97ea"/><path class="abajo" d="M14 62a40 40 0 0 0 30 29" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="5" stroke-linecap="round"/><g class="arriba"><path d="M4 50a46 46 0 0 1 92 0Z" fill="#fff" fill-opacity=".82"/><path d="M19 37a34 34 0 0 1 20-19" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><rect x="2" y="46" width="96" height="8" rx="4" fill="#3f97ea"/></g></svg></span>
+            <span class="premio" data-x="76" data-f="1" style="--x:76%;--f:1"><svg class="cap " viewBox="0 0 100 100" aria-hidden="true"><path class="abajo" d="M4 50a46 46 0 0 0 92 0Z" fill="#68b94a"/><path class="abajo" d="M14 62a40 40 0 0 0 30 29" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="5" stroke-linecap="round"/><g class="arriba"><path d="M4 50a46 46 0 0 1 92 0Z" fill="#fff" fill-opacity=".82"/><path d="M19 37a34 34 0 0 1 20-19" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><rect x="2" y="46" width="96" height="8" rx="4" fill="#68b94a"/></g></svg></span>
+            <span class="premio" data-x="50.5" data-f="2" style="--x:50.5%;--f:2"><svg class="cap " viewBox="0 0 100 100" aria-hidden="true"><path class="abajo" d="M4 50a46 46 0 0 0 92 0Z" fill="#f2813a"/><path class="abajo" d="M14 62a40 40 0 0 0 30 29" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="5" stroke-linecap="round"/><g class="arriba"><path d="M4 50a46 46 0 0 1 92 0Z" fill="#fff" fill-opacity=".82"/><path d="M19 37a34 34 0 0 1 20-19" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><rect x="2" y="46" width="96" height="8" rx="4" fill="#f2813a"/></g></svg></span>
+            <span class="premio dorado" data-x="67.5" data-f="0" style="--x:67.5%;--f:0"><svg class="cap oro" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="oro" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0b5"/><stop offset=".45" stop-color="#f3c145"/><stop offset="1" stop-color="#c8891d"/></linearGradient></defs><path class="abajo" d="M50 94C18 70 3 52 3 32 3 16 15 6 28 6c10 0 18 5 22 13C54 11 62 6 72 6c13 0 25 10 25 26 0 20-15 38-47 62Z" fill="url(#oro)"/><path d="M15 33c0-9 6-15 13-15" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".85"/></svg></span>
+            <div class="carro" id="carro"><span class="cable" id="cable"></span><div class="garra" id="garra"><svg viewBox="0 0 100 86" aria-hidden="true"><g class="dedo i"><path d="M40 18L16 42Q12 47 16 54L28 78" fill="none" stroke="#6c58a3" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g><g class="dedo d"><path d="M60 18L84 42Q88 47 84 54L72 78" fill="none" stroke="#6c58a3" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g><rect x="30" y="4" width="40" height="24" rx="9" fill="#4c3a7a"/><rect x="36" y="9" width="13" height="5" rx="2.5" fill="#a795d8"/></svg></div></div>
+            <span class="tolva"></span>
+            <div class="abre-premio" id="abre">
+            <figure class="gana" style="--c:#ffb93e"><span class="marco"><img src="img/1.jpeg" width="780" height="1040" alt="Los dos en un juego mecánico, él haciendo caras" decoding="async" draggable="false" style="position:absolute;max-width:none;object-fit:cover;width:110.0%;height:146.7%;left:-7.2%;top:-8.7%"></span><figcaption>La cara que pongo cuando no agarra.</figcaption></figure>
+            <figure class="gana" style="--c:#35b8a6"><span class="marco"><img src="img/2.jpeg" width="780" height="1040" alt="Los dos sonriendo en el carnaval" decoding="async" draggable="false" style="position:absolute;max-width:none;object-fit:cover;width:120.0%;height:160.0%;left:-10.0%;top:-33.2%"></span><figcaption>El carnaval sí sabe juntarnos.</figcaption></figure>
+            <figure class="gana" style="--c:#f0604d"><span class="marco"><img src="img/3.jpeg" width="960" height="1280" alt="Los dos sonriendo frente a la puerta" decoding="async" draggable="false" style="position:absolute;max-width:none;object-fit:cover;width:120.0%;height:160.0%;left:-10.0%;top:-23.6%"></span><figcaption>Premio: esta sonrisa.</figcaption></figure>
+            <figure class="gana" style="--c:#7457d8"><span class="marco"><img src="img/4.jpeg" width="780" height="1040" alt="Los dos en la mesa con sushi" decoding="async" draggable="false" style="position:absolute;max-width:none;object-fit:cover;width:160.0%;height:213.3%;left:-17.2%;top:-39.6%"></span><figcaption>Premio: sushi, aunque no me guste.</figcaption></figure>
+            <figure class="gana" style="--c:#3f97ea"><span class="marco"><img src="img/5.jpeg" width="780" height="1040" alt="Ella colgada de la espalda de él en el agua" decoding="async" draggable="false" style="position:absolute;max-width:none;object-fit:cover;width:200.0%;height:266.7%;left:-50.0%;top:-147.3%"></span><figcaption>Premio: usted a cuestas.</figcaption></figure>
+            <figure class="gana" style="--c:#68b94a"><span class="marco"><img src="img/6.jpeg" width="960" height="1280" alt="Ella abrazándolo por la espalda de noche" decoding="async" draggable="false" style="position:absolute;max-width:none;object-fit:cover;width:125.0%;height:166.7%;left:-15.0%;top:-33.3%"></span><figcaption>Premio: abrazo sin hora de salida.</figcaption></figure>
+            <figure class="gana" style="--c:#f2813a"><span class="marco"><img src="img/7.jpeg" width="1280" height="960" alt="Los dos cachete con cachete de noche" decoding="async" draggable="false" style="position:absolute;max-width:none;object-fit:cover;width:133.3%;height:100.0%;left:-10.0%;top:0.0%"></span><figcaption>Premio repetido. No me quejo.</figcaption></figure>
+            </div>
+          </div>
+          <div class="tablero"><p id="aviso" aria-live="polite">Apriete el botón y baje la garra.</p><button class="boton" type="button" id="baja">¡Ya!</button></div>
+        </div>
       </div>
-      <div class="mesa" id="mesa"></div>
-      <button class="saltar" type="button" id="saltar">Leer la carta sin jugar</button>
+      <span class="rayos"></span><span class="corazon-oro"><svg class="cap oro" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="oro2" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0b5"/><stop offset=".45" stop-color="#f3c145"/><stop offset="1" stop-color="#c8891d"/></linearGradient></defs><path class="abajo" d="M50 94C18 70 3 52 3 32 3 16 15 6 28 6c10 0 18 5 22 13C54 11 62 6 72 6c13 0 25 10 25 26 0 20-15 38-47 62Z" fill="url(#oro2)"/><path d="M15 33c0-9 6-15 13-15" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".85"/></svg></span>
+      <button class="ayuda" type="button" id="ayuda" onclick="document.documentElement.classList.add('abierta');scrollTo(0,0)">Ver la carta</button>
     </section>
-    <section class="premio" id="premio">
-      <div class="carta" id="carta" tabindex="-1">
-      <h2>Para mi jugadora favorita</h2>
-      <p>Veintiún meses juntos. Si la vida fuera un videojuego, conocerla habría sido el mejor nivel que he desbloqueado, y estar con usted es como jugar con vidas infinitas.</p>
-      <p>Hemos superado niveles fáciles y otros bastante difíciles, pero siempre en modo cooperativo: usted cuidándome a mí, yo cuidándola a usted. Gracias por no soltar el control cuando el juego se pone complicado.</p>
-      <p>Usted es mi jugadora 1, mi récord imposible de superar y mi premio favorito. Y lo mejor es que esta partida todavía no termina; apenas vamos por la mitad del mapa.</p>
-      <p>Feliz mesiversario, mi reina. La amo con todo mi corazón (y con todas mis vidas).</p>
-      <p class="firma">Su jugador 2</p>
+    <section class="sorpresa">
+      <canvas id="papelitos" aria-hidden="true"></canvas>
+      <div class="carta" id="carta">
+      <svg class="cap oro" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="oro3" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0b5"/><stop offset=".45" stop-color="#f3c145"/><stop offset="1" stop-color="#c8891d"/></linearGradient></defs><path class="abajo" d="M50 94C18 70 3 52 3 32 3 16 15 6 28 6c10 0 18 5 22 13C54 11 62 6 72 6c13 0 25 10 25 26 0 20-15 38-47 62Z" fill="url(#oro3)"/><path d="M15 33c0-9 6-15 13-15" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".85"/></svg>
+      <h2 id="saludo" tabindex="-1" style="--k:0">El premio mayor</h2>
+      <p style="--k:1">En estas máquinas uno casi nunca saca nada. Esta la arreglé yo, para que usted siempre gane.</p>
+      <p style="--k:2">Veintiún meses juntos, y sigo sintiendo que el que se sacó el premio fui yo, y a la primera.</p>
+      <p style="--k:3">Del carnaval de San Miguel aprendimos que los juegos mecánicos no son lo nuestro. Este sí: aquí nadie se sube, nadie grita y usted gana todas las veces. Gracias por no soltarse cuando la cosa se pone brava, por cuidarme y por reírse conmigo aunque yo haga el ridículo.</p>
+      <p style="--k:4">Quiero volver al carnaval con usted cada año, con los pies en el suelo: a caminar entre tanta gente, a comer de más y a gastarnos el vuelto en máquinas como esta.</p>
+      <p style="--k:5">Feliz mesiversario, mi reina. La amo con todo mi corazón.</p>
+      <p class="firma" style="--k:6">Su novio, que no la cambia por ningún peluche</p>
       </div>
-      <div class="fotos" role="group" aria-label="Las ocho fotos">
-      <figure class="foto"><button type="button" aria-label="Ver en grande: Los dos sonriendo en la feria"><img src="img/1.jpeg" width="780" height="1040" alt="Los dos sonriendo en la feria" style="object-position:50% 58%" loading="lazy" decoding="async"></button><figcaption></figcaption></figure>
-      <figure class="foto"><button type="button" aria-label="Ver en grande: Los dos sonriendo frente a la puerta"><img src="img/2.jpeg" width="960" height="1280" alt="Los dos sonriendo frente a la puerta" style="object-position:50% 34%" loading="lazy" decoding="async"></button><figcaption></figcaption></figure>
-      <figure class="foto"><button type="button" aria-label="Ver en grande: Ella colgada de la espalda de él en el agua"><img src="img/3.jpeg" width="780" height="1040" alt="Ella colgada de la espalda de él en el agua" style="object-position:50% 100%" loading="lazy" decoding="async"></button><figcaption></figcaption></figure>
-      <figure class="foto"><button type="button" aria-label="Ver en grande: Los dos en la mesa con sushi"><img src="img/4.jpeg" width="780" height="1040" alt="Los dos en la mesa con sushi" style="object-position:50% 18%" loading="lazy" decoding="async"></button><figcaption></figcaption></figure>
-      <figure class="foto"><button type="button" aria-label="Ver en grande: Los dos en un juego mecánico, él haciendo caras"><img src="img/5.jpeg" width="780" height="1040" alt="Los dos en un juego mecánico, él haciendo caras" style="object-position:50% 10%" loading="lazy" decoding="async"></button><figcaption></figcaption></figure>
-      <figure class="foto"><button type="button" aria-label="Ver en grande: Ella con la mano en la mejilla de él"><img src="img/6.jpeg" width="960" height="1280" alt="Ella con la mano en la mejilla de él" style="object-position:50% 58%" loading="lazy" decoding="async"></button><figcaption></figcaption></figure>
-      <figure class="foto"><button type="button" aria-label="Ver en grande: Los dos abrazados frente al mural de Tokio"><img src="img/7.jpeg" width="960" height="1280" alt="Los dos abrazados frente al mural de Tokio" style="object-position:50% 26%" loading="lazy" decoding="async"></button><figcaption></figcaption></figure>
-      <figure class="foto"><button type="button" aria-label="Ver en grande: Los dos cachete con cachete de noche"><img src="img/8.jpeg" width="1280" height="960" alt="Los dos cachete con cachete de noche" style="object-position:30% 50%" loading="lazy" decoding="async"></button><figcaption></figcaption></figure>
+      <div class="album" role="group" aria-label="Los siete premios">
+        <figure class="foto" style="--c:#ffb93e"><button type="button" aria-label="Ver en grande: Los dos en un juego mecánico, él haciendo caras"><span class="marco" style="aspect-ratio:1.000"><img loading="lazy" src="img/1.jpeg" width="780" height="1040" alt="Los dos en un juego mecánico, él haciendo caras" decoding="async" draggable="false" style="position:absolute;max-width:none;object-fit:cover;width:110.0%;height:146.7%;left:-7.2%;top:-8.7%"></span></button><figcaption>La cara que pongo cuando no agarra.</figcaption></figure>
+        <figure class="foto" style="--c:#35b8a6"><button type="button" aria-label="Ver en grande: Los dos sonriendo en el carnaval"><span class="marco" style="aspect-ratio:1.000"><img loading="lazy" src="img/2.jpeg" width="780" height="1040" alt="Los dos sonriendo en el carnaval" decoding="async" draggable="false" style="position:absolute;max-width:none;object-fit:cover;width:120.0%;height:160.0%;left:-10.0%;top:-33.2%"></span></button><figcaption>El carnaval sí sabe juntarnos.</figcaption></figure>
+        <figure class="foto" style="--c:#f0604d"><button type="button" aria-label="Ver en grande: Los dos sonriendo frente a la puerta"><span class="marco" style="aspect-ratio:1.000"><img loading="lazy" src="img/3.jpeg" width="960" height="1280" alt="Los dos sonriendo frente a la puerta" decoding="async" draggable="false" style="position:absolute;max-width:none;object-fit:cover;width:120.0%;height:160.0%;left:-10.0%;top:-23.6%"></span></button><figcaption>Premio: esta sonrisa.</figcaption></figure>
+        <figure class="foto" style="--c:#7457d8"><button type="button" aria-label="Ver en grande: Los dos en la mesa con sushi"><span class="marco" style="aspect-ratio:1.000"><img loading="lazy" src="img/4.jpeg" width="780" height="1040" alt="Los dos en la mesa con sushi" decoding="async" draggable="false" style="position:absolute;max-width:none;object-fit:cover;width:160.0%;height:213.3%;left:-17.2%;top:-39.6%"></span></button><figcaption>Premio: sushi, aunque no me guste.</figcaption></figure>
+        <figure class="foto" style="--c:#3f97ea"><button type="button" aria-label="Ver en grande: Ella colgada de la espalda de él en el agua"><span class="marco" style="aspect-ratio:1.000"><img loading="lazy" src="img/5.jpeg" width="780" height="1040" alt="Ella colgada de la espalda de él en el agua" decoding="async" draggable="false" style="position:absolute;max-width:none;object-fit:cover;width:200.0%;height:266.7%;left:-50.0%;top:-147.3%"></span></button><figcaption>Premio: usted a cuestas.</figcaption></figure>
+        <figure class="foto" style="--c:#68b94a"><button type="button" aria-label="Ver en grande: Ella abrazándolo por la espalda de noche"><span class="marco" style="aspect-ratio:1.000"><img loading="lazy" src="img/6.jpeg" width="960" height="1280" alt="Ella abrazándolo por la espalda de noche" decoding="async" draggable="false" style="position:absolute;max-width:none;object-fit:cover;width:125.0%;height:166.7%;left:-15.0%;top:-33.3%"></span></button><figcaption>Premio: abrazo sin hora de salida.</figcaption></figure>
+        <figure class="foto" style="--c:#f2813a"><button type="button" aria-label="Ver en grande: Los dos cachete con cachete de noche"><span class="marco" style="aspect-ratio:1.000"><img loading="lazy" src="img/7.jpeg" width="1280" height="960" alt="Los dos cachete con cachete de noche" decoding="async" draggable="false" style="position:absolute;max-width:none;object-fit:cover;width:133.3%;height:100.0%;left:-10.0%;top:0.0%"></span></button><figcaption>Premio repetido. No me quejo.</figcaption></figure>
       </div>
+      <button class="otra" type="button" id="otra">Verlo otra vez</button>
     </section>
   </main>
 
@@ -118,7 +197,6 @@
   <script>
     const $ = id => document.getElementById(id);
     const quieto = matchMedia('(prefers-reduced-motion: reduce)');
-    document.documentElement.classList.add('js');
 
     /* Visor: toque una foto para verla en grande */
     const visor = $('visor'), pista = $('pista'), fotos = [...document.querySelectorAll('.foto')];
@@ -154,34 +232,81 @@
     addEventListener('resize', () => { if (visor.open) ir(actual, false); });
     document.querySelectorAll('[data-ver]').forEach(b => b.addEventListener('click', () => verFoto(b.dataset.ver - 1)));
 
-    /* Memoria: dieciseis fichas, ocho parejas */
-    const mesa = $('mesa'), premio = $('premio'), N = [1,2,3,4,5,6,7,8];
-    premio.hidden = true;
-    const orden = [...N, ...N];
-    for (let i = orden.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [orden[i], orden[j]] = [orden[j], orden[i]]; }
-    let abierta = null, quieta = false, pares = 0;
-    orden.forEach((n, i) => {
-      const b = document.createElement('button');
-      b.type = 'button'; b.className = 'ficha'; b.dataset.n = n; b.ariaLabel = `Ficha ${i + 1}, tapada`;
-      b.innerHTML = `<img src="img/caras/${n}.jpeg" width="240" height="240" alt="">`;
-      b.onclick = () => voltear(b, i); mesa.append(b);
-    });
-    function voltear(b, i) {
-      if (quieta || b.classList.contains('vuelta')) return;
-      b.classList.add('vuelta'); b.ariaLabel = `Ficha ${i + 1}, foto ${b.dataset.n}`;
-      if (!abierta) { abierta = b; return; }
-      const a = abierta; abierta = null;
-      if (a.dataset.n === b.dataset.n) {
-        a.classList.add('par'); b.classList.add('par'); pares++;
-        $('aviso').textContent = pares === 8 ? 'Las ocho. Su premio está aquí abajo.' : `${pares} de 8 parejas.`;
-        if (pares === 8) setTimeout(premiar, 1300);
-      } else {
-        quieta = true;
-        setTimeout(() => { [a, b].forEach(x => { x.classList.remove('vuelta'); x.ariaLabel = 'Ficha tapada'; }); quieta = false; }, 850);
-      }
+    /* La carta toma el lugar de la escena cuando termina la sorpresa */
+    const raiz = document.documentElement, escena = document.querySelector('.escena'), ayuda = $('ayuda');
+    const pausa = ms => new Promise(r => setTimeout(r, quieto.matches ? Math.min(ms, 120) : ms));
+    const vibra = p => { try { navigator.vibrate?.(p); } catch {} };
+    const entre = (a, v, b) => Math.max(a, Math.min(b, v));
+    let alAbrir = () => {};
+    history.scrollRestoration = 'manual';
+    function abrirCarta() {
+      if (raiz.classList.contains('abierta')) return;
+      raiz.classList.add('abierta'); scrollTo({ top: 0, behavior: 'instant' });
+      $('saludo').focus({ preventScroll: true }); alAbrir();
     }
-    function premiar() { premio.hidden = false; $('saltar').textContent = 'Ir a la carta'; $('carta').scrollIntoView(); $('carta').focus({ preventScroll: true }); }
-    $('saltar').onclick = premiar;
+    ayuda.onclick = abrirCarta;
+    $('otra').onclick = () => location.replace(location.pathname);
+    /* Si pasa un buen rato sin avanzar, aparece un atajo a la carta */
+    let rato = 0;
+    function avance() { ayuda.classList.remove('si'); clearTimeout(rato); rato = setTimeout(() => ayuda.classList.add('si'), 45000); }
+    avance();
+    /* Lienzo nitido del tamano de su caja */
+    function lienzo(c) {
+      const e = Math.min(devicePixelRatio || 1, 2), k = c.getContext('2d'), w = c.clientWidth, h = c.clientHeight;
+      c.width = w * e; c.height = h * e; k.setTransform(e, 0, 0, e, 0, 0); return { k, w, h };
+    }
+    addEventListener('load', () => { if (location.hash === '#carta') abrirCarta(); });
+
+    /* La garra va y viene; al apretar baja sobre la capsula mas cercana y nunca falla */
+    const vitrina = $('vitrina'), carro = $('carro'), cable = $('cable'), garra = $('garra'), abre = $('abre'), aviso = $('aviso'), premios = [...document.querySelectorAll('.premio')], dorado = premios.pop(), ganas = [...document.querySelectorAll('.gana')], boton = $('baja');
+    const ANIMO = ['¡Eso! Otra.', 'Qué puntería.', 'Siga, siga.', 'Va invicta.', 'Dejemos algo para los demás. Mentira, siga.', 'Una más.', 'Queda el dorado. Vaya por él.'];
+    let x = 50, y = 0, t0 = performance.now(), modo = 'pasea', ganadas = 0, cerrar = null, saltar = false;
+    const poner = () => {
+      const w = vitrina.clientWidth, h = vitrina.clientHeight, g = 14 + y * h; carro.style.transform = `translateX(${(x / 100 * w).toFixed(1)}px)`;
+      garra.style.transform = `translateY(${g.toFixed(1)}px)`; cable.style.transform = `scaleY(${((g - 4) / h).toFixed(4)})`;
+    };
+    (function pasea(t) {
+      if (raiz.classList.contains('abierta')) return;
+      if (modo === 'pasea') { const u = quieto.matches ? 0 : (t - t0) / 1000; x = 57 + Math.sin(u * 1.35) * 30; poner(); }
+      requestAnimationFrame(pasea);
+    })(t0);
+    const mover = (a, b, ms, curva = u => u < .5 ? 2 * u * u : 1 - (-2 * u + 2) ** 2 / 2, lleva) => new Promise(r => {
+      const x0 = x, y1 = y, i = performance.now(), d = quieto.matches ? 1 : ms;
+      (function paso(t) { const p = entre(0, (t - i) / d, 1), u = curva(p); x = x0 + (a - x0) * u; y = y1 + (b - y1) * u; poner(); if (lleva) lleva(); p < 1 ? requestAnimationFrame(paso) : r(); })(i);
+    });
+    boton.onclick = async () => {
+      if (cerrar) { saltar = true; return cerrar(); }
+      if (modo !== 'pasea') return; modo = 'baja'; avance(); vibra(20); boton.classList.add('abajo');
+      /* Solo cuentan las que no tienen otra encima; el corazon dorado queda para el final */
+      const fila = Math.max(...premios.map(p => +p.dataset.f), -1), p = premios.length ? premios.filter(q => +q.dataset.f === fila).sort((a, b) => Math.abs(a.dataset.x - x) - Math.abs(b.dataset.x - x))[0] : dorado;
+      const px = +p.dataset.x, h = vitrina.clientHeight, baja = () => (p.offsetTop - garra.offsetHeight * .4 - 14) / h;
+      await mover(px, 0, 60 + Math.abs(px - x) * 9); const fondo = baja(); await mover(px, fondo, 620); garra.classList.add('cierra'); vibra(15); await pausa(220);
+      const w = vitrina.clientWidth, a = { x, y }, lleva = () => { p.style.transition = 'none'; p.style.zIndex = 4; p.style.transform = `translate(${(x - a.x) / 100 * w}px,${(y - a.y) * h}px)`; };
+      await mover(px, .04, 520, undefined, lleva); boton.classList.remove('abajo');
+      if (p === dorado) { await mover(50, .16, 520, undefined, lleva); return ganar(); }
+      await mover(11.5, .04, 620, undefined, lleva); garra.classList.remove('cierra');
+      p.style.transition = 'transform .42s cubic-bezier(.5,0,.9,.6)'; p.style.zIndex = 3; p.style.transform = `translate(${(11.5 - a.x) / 100 * w}px,${h - p.offsetTop}px)`; await pausa(420); p.style.display = 'none';
+      premios.splice(premios.indexOf(p), 1); await mostrar(p); y = 0; t0 = performance.now() - Math.asin(entre(-1, (11.5 - 57) / 30, 1)) / 1.35 * 1000; modo = 'vuelve'; await mover(27, 0, 260); modo = 'pasea';
+      if (saltar) { saltar = false; boton.onclick(); }
+    };
+    /* La capsula se abre y sale la foto */
+    async function mostrar(p) {
+      const c = p.firstElementChild.cloneNode(true), g = ganas[ganadas++]; c.classList.add('entra-cap'); c.style.rotate = '0deg'; ganas.forEach(o => o.classList.remove('si')); abre.append(c); abre.classList.add('si');
+      g.style.setProperty('--c', c.querySelector('rect').getAttribute('fill')); await pausa(260); c.classList.add('rota'); g.classList.add('si'); vibra([15, 40, 15]);
+      aviso.textContent = ANIMO[ganadas - 1]; await new Promise(r => { cerrar = r; setTimeout(r, 3000); }); cerrar = null; abre.classList.remove('si'); c.remove();
+    }
+    abre.addEventListener('click', () => cerrar?.());
+    async function ganar() { clearTimeout(rato); aviso.textContent = '¡Premio mayor!'; vibra([40, 50, 40, 50, 40, 50, 160]); await pausa(350); dorado.style.opacity = 0; escena.classList.add('premiada'); await pausa(1750); abrirCarta(); }
+    /* Papelitos para celebrar */
+    alAbrir = () => {
+      if (quieto.matches) return; const c = lienzo($('papelitos')), T = ['#ffb93e', '#35b8a6', '#f0604d', '#7457d8', '#3f97ea', '#f0648b'];
+      const P = Array.from({ length: 130 }, (_, i) => ({ x: c.w / 2, y: c.h * .4, vx: (Math.random() - .5) * 19, vy: -5 - Math.random() * 14, r: Math.random() * 6, g: (Math.random() - .5) * .3, t: 5 + Math.random() * 6, c: T[i % 6] })), i = performance.now();
+      (function cae(t) {
+        c.k.clearRect(0, 0, c.w, c.h); let quedan = 0;
+        for (const p of P) { p.vy += .3; p.vx *= .975; p.vy = Math.min(p.vy, 3.2); p.x += p.vx + Math.sin(t / 260 + p.r) * .7; p.y += p.vy; p.r += p.g; if (p.y < c.h + 20) quedan++; c.k.save(); c.k.translate(p.x, p.y); c.k.rotate(p.r); c.k.scale(1, Math.cos(p.r * 2.3)); c.k.fillStyle = p.c; c.k.fillRect(-p.t / 2, -p.t / 2, p.t, p.t * 1.5); c.k.restore(); }
+        if (quedan && t - i < 9000) requestAnimationFrame(cae); else c.k.clearRect(0, 0, c.w, c.h);
+      })(i);
+    };
   </script>
 </body>
 </html>
